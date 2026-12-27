@@ -19,8 +19,10 @@ export default function HomePage() {
     <>
       {/* Hero: the photo keeps Sly clear of the text. On wide screens it
           fills the right side and fades into black behind the words; on
-          phones it sits on top with the words underneath. */}
-      <section className="relative overflow-hidden bg-black text-white lg:flex lg:min-h-[max(92svh,44rem)] lg:items-center">
+          phones it sits on top with the words underneath. The desktop height
+          leaves room for the "As Seen In" strip below, so it shows without
+          scrolling. */}
+      <section className="relative overflow-hidden bg-black text-white lg:flex lg:min-h-[calc(100svh-7.5rem)] lg:items-center">
         <div className="relative h-[46svh] min-h-[20rem] md:h-[60svh] lg:absolute lg:inset-y-0 lg:left-[34%] lg:right-0 lg:h-auto">
           <Image
             src="/images/hero.jpg"
@@ -28,7 +30,7 @@ export default function HomePage() {
             fill
             priority
             sizes="(min-width: 1024px) 66vw, 100vw"
-            className="object-cover object-[44%_22%] lg:object-[38%_25%]"
+            className="object-cover object-[44%_22%] lg:object-[38%_0%]"
           />
           {/* Keeps the menu readable over the photo. */}
           <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/75 to-transparent" />
@@ -44,7 +46,7 @@ export default function HomePage() {
           />
         </div>
 
-        <div className="container-site relative pb-16 pt-2 lg:py-36">
+        <div className="container-site relative pb-16 pt-2 lg:py-28">
           <div className="max-w-xl">
             <p className="eyebrow flex items-center gap-3 text-brand">
               <span className="h-px w-8 bg-brand" aria-hidden="true" />
