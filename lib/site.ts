@@ -62,7 +62,11 @@ export const asSeenIn = [
   },
 ];
 
-/** Newest first. `confirmed` is false until Sly has checked the link. */
+/**
+ * Newest first. `confirmed` is false until Sly has checked the link.
+ * `image` is a 1200x800 cover. `credit` is the photo credit that the cover
+ * carried before it was cropped; it shows as a caption on the card.
+ */
 export const pressArticles = [
   {
     outlet: "Business Observer",
@@ -71,6 +75,9 @@ export const pressArticles = [
       "Tampa Bay business brokers: Selling a business not as easy as it sounds",
     text: "Sly talks about the small businesses that large private equity firms tend to ignore, and why finding the right buyer is hard.",
     href: "https://www.businessobserverfl.com/news/2023/oct/23/selling-business-florida-not-as-easy-as-it-sounds/",
+    image: "/images/press/covers/business-observer.jpg",
+    imageAlt: "A man in a white shirt standing in front of an arched window",
+    credit: "",
     confirmed: true,
   },
   {
@@ -79,7 +86,10 @@ export const pressArticles = [
     headline: "Small Businesses a Hot Commodity",
     text: "Sly shares his view on buying small and mid-sized businesses.",
     href: "https://www.bizjournals.com/southflorida/news/2022/09/02/cover-story-buyers-clamor-for-family-owned-biz.html",
-    confirmed: false,
+    image: "/images/press/covers/south-florida-business-journal.jpg",
+    imageAlt: "A man standing at the counter of a sandwich shop",
+    credit: "Image: South Florida Business Journal",
+    confirmed: true,
   },
   {
     outlet: "The Business Journals",
@@ -88,16 +98,23 @@ export const pressArticles = [
       "Thinking of buying or selling a business? Here are some tips from experts.",
     text: "Sly shares tips on buying and selling businesses.",
     href: "https://www.bizjournals.com/bizjournals/news/2022/07/05/buying-selling-business-owners-tips-what-to-know.html",
-    confirmed: false,
+    image: "/images/press/covers/business-journals.jpg",
+    imageAlt: "Hands holding a yellow sign that reads Business for Sale",
+    credit: "Image: Kirby Hamilton",
+    confirmed: true,
   },
   {
-    outlet: "Lakeland Ledger",
+    outlet: "The Ledger",
     date: "Jun 1, 2022",
     headline:
       "Private equity firm started by Lakelander offers $1 million toward local economic growth",
     text: "A profile of Sly and his plan to invest in businesses in his hometown of Lakeland.",
     href: "https://www.theledger.com/story/business/2022/06/01/private-equity-firm-started-lakelander-offers-1-million-toward-local-economic-growth/9804423002/",
-    confirmed: false,
+    image: "/images/press/covers/the-ledger.jpg",
+    imageAlt:
+      "Two men leaning on a fence in front of a high school stadium scoreboard",
+    credit: "",
+    confirmed: true,
   },
 ];
 

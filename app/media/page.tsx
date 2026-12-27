@@ -66,18 +66,34 @@ function Press() {
             href={article.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex h-full flex-col rounded-sm border border-neutral-700 bg-neutral-950 p-8 transition-colors hover:border-brand md:p-10"
+            className="group flex h-full flex-col overflow-hidden rounded-sm border border-neutral-700 bg-neutral-950 transition-colors hover:border-brand"
           >
-            <p className="eyebrow text-brand">{article.outlet}</p>
-            <p className="mt-2 text-base text-neutral-300">{article.date}</p>
-            <h2 className="mt-5 text-2xl font-bold leading-snug tracking-tight text-white">
-              {article.headline}
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-neutral-200">{article.text}</p>
-            <span className="mt-auto pt-8 text-sm font-semibold uppercase tracking-[0.1em] text-white group-hover:text-brand">
-              Read Article <span aria-hidden="true">→</span>
-              <span className="sr-only"> (opens in a new tab)</span>
-            </span>
+            <figure className="relative">
+              <Image
+                src={article.image}
+                alt={article.imageAlt}
+                width={1200}
+                height={800}
+                sizes="(min-width: 1280px) 570px, (min-width: 768px) 46vw, 92vw"
+                className="aspect-[3/2] w-full bg-neutral-900 object-cover"
+              />
+              {article.credit && (
+                <figcaption className="absolute bottom-0 right-0 bg-black/75 px-3 py-1.5 text-xs text-white">
+                  {article.credit}
+                </figcaption>
+              )}
+            </figure>
+            <div className="flex flex-1 flex-col p-8 md:p-10">
+              <p className="eyebrow text-brand">{article.outlet}</p>
+              <p className="mt-2 text-base text-neutral-300">{article.date}</p>
+              <h2 className="mt-5 text-2xl font-bold leading-snug tracking-tight text-white">
+                {article.headline}
+              </h2>
+              <span className="mt-auto pt-8 text-sm font-semibold uppercase tracking-[0.1em] text-white group-hover:text-brand">
+                Read Article <span aria-hidden="true">→</span>
+                <span className="sr-only"> (opens in a new tab)</span>
+              </span>
+            </div>
           </a>
         </li>
       ))}
