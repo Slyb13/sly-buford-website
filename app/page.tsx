@@ -45,8 +45,8 @@ export default function HomePage() {
               <span className="h-px w-8 bg-brand" aria-hidden="true" />
               Investor · Author · Founder
             </p>
-            <h1 className="mt-6 text-5xl font-black leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
-              I Buy <span className="accent block whitespace-normal">Small Businesses</span>
+            <h1 className="mt-6 text-5xl font-black leading-[1.02] tracking-tight sm:text-6xl lg:text-6xl xl:text-7xl">
+              I Buy <span className="accent block whitespace-normal lg:whitespace-nowrap">Small Businesses</span>
             </h1>
             <p className="mt-7 max-w-md text-lg leading-relaxed text-neutral-100 md:text-xl">
               I&apos;m Sly Buford, Founder, Chairman &amp; CEO of Tenth Street Group.

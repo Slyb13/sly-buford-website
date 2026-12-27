@@ -242,6 +242,7 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
+        background="building"
         eyebrow="Services"
         title={
           <>

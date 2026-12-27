@@ -20,6 +20,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
+        background="office"
         eyebrow="About"
         title={
           <>

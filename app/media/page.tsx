@@ -184,6 +184,7 @@ export default function MediaPage() {
   return (
     <>
       <PageHero
+        background="officeWide"
         eyebrow="Media"
         title={
           <>

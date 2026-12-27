@@ -38,6 +38,7 @@ export default function CompanyPage() {
   return (
     <>
       <PageHero
+        background="materials"
         eyebrow="Company"
         title={
           <>

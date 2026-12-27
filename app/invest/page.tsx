@@ -73,6 +73,7 @@ export default function InvestPage() {
   return (
     <>
       <PageHero
+        background="metal"
         eyebrow="Invest"
         title={
           <>

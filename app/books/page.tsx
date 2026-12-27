@@ -47,6 +47,7 @@ export default function BooksPage() {
   return (
     <>
       <PageHero
+        background="utility"
         eyebrow="Books"
         title={
           <>

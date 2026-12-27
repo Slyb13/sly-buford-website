@@ -75,6 +75,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
+        background="rooftop"
         eyebrow="Contact"
         title={
           <>
