@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import CopyButton from "@/components/CopyButton";
 import FormCard from "@/components/FormCard";
+import { FORMS_ENABLED } from "@/lib/flags";
 import LeadForm, { type LeadField } from "@/components/LeadForm";
 import PageHero from "@/components/PageHero";
 import { Eyebrow, Section } from "@/components/Section";
@@ -11,7 +12,9 @@ import { visiblePress as pressArticles } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Media",
   description:
-    "Press coverage of Sly Buford and Tenth Street Group, plus his official bio and a media inquiry form.",
+    FORMS_ENABLED
+      ? "Press coverage of Sly Buford and Tenth Street Group, plus his official bio and a media inquiry form."
+      : "Press coverage of Sly Buford and Tenth Street Group, plus his official bio and how to reach him for media inquiries.",
 };
 
 const BOOK_ONE = "The Hidden Upside: Unlocking Wealth in Small Business Investing";
@@ -191,7 +194,11 @@ export default function MediaPage() {
             Press &amp; <em className="accent">Media Kit</em>
           </>
         }
-        text="Press coverage, my official bio and a form for interview and media requests."
+        text={
+          FORMS_ENABLED
+            ? "Press coverage, my official bio and a form for interview and media requests."
+            : "Press coverage, my official bio and an email address for interview and media requests."
+        }
       />
       <Section tone="black" className="border-t border-neutral-800">
         <Tabs

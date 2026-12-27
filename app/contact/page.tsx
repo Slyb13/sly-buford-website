@@ -16,7 +16,9 @@ export const metadata: Metadata = {
 const options = [
   {
     title: "Invest With Sly",
-    text: "Interested in a future opportunity as an accredited investor? Fill out the investor form and I will be in touch.",
+    text: FORMS_ENABLED
+      ? "Interested in a future opportunity as an accredited investor? Fill out the investor form and I will be in touch."
+      : "Interested in a future opportunity as an accredited investor? Send me an email and I will be in touch.",
     link: "Investor Inquiry",
     href: "/invest",
   },
@@ -46,7 +48,9 @@ const options = [
   },
   {
     title: "General Inquiry",
-    text: "If nothing above fits, use the form and I will point you in the right direction.",
+    text: FORMS_ENABLED
+      ? "If nothing above fits, use the form and I will point you in the right direction."
+      : "If nothing above fits, send me an email and I will point you in the right direction.",
   },
 ];
 
