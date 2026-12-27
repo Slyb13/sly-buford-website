@@ -36,7 +36,13 @@ export default function HomePage() {
           {/* Phones: fade the bottom of the photo into the text block. */}
           <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black to-transparent lg:hidden" />
           {/* Wide screens: fade the left edge of the photo into black. */}
-          <div className="absolute inset-y-0 left-0 hidden w-[45%] bg-gradient-to-r from-black via-black/55 to-transparent lg:block" />
+          <div
+            className="absolute inset-y-0 -left-px hidden w-[62%] lg:block"
+            style={{
+              background:
+                "linear-gradient(to right, #000 0%, #000 5%, rgba(0,0,0,0.96) 10%, rgba(0,0,0,0.88) 16%, rgba(0,0,0,0.76) 23%, rgba(0,0,0,0.6) 32%, rgba(0,0,0,0.42) 43%, rgba(0,0,0,0.26) 56%, rgba(0,0,0,0.12) 72%, rgba(0,0,0,0.04) 88%, rgba(0,0,0,0) 100%)",
+            }}
+          />
         </div>
 
         <div className="container-site relative pb-16 pt-2 lg:py-36">
