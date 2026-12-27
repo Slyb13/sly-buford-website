@@ -26,11 +26,40 @@ export const links = {
   equityCriteria: "https://www.tenthstreetequity.com/criteria",
 };
 
+/**
+ * White logos for the home page strip. `width` and `height` are the file's
+ * pixel size. `display` is the height in px on desktop, set per logo so the
+ * four carry the same visual weight.
+ */
 export const asSeenIn = [
-  "South Florida Business Journal",
-  "Business Observer",
-  "Lakeland Ledger",
-  "The Business Journals",
+  {
+    name: "South Florida Business Journal",
+    src: "/images/press/south-florida-business-journal.png",
+    width: 600,
+    height: 141,
+    display: 36,
+  },
+  {
+    name: "Business Observer",
+    src: "/images/press/business-observer.png",
+    width: 600,
+    height: 185,
+    display: 38,
+  },
+  {
+    name: "The Ledger",
+    src: "/images/press/the-ledger.png",
+    width: 600,
+    height: 116,
+    display: 34,
+  },
+  {
+    name: "Yahoo Finance",
+    src: "/images/press/yahoo-finance.png",
+    width: 600,
+    height: 220,
+    display: 42,
+  },
 ];
 
 /** Newest first. `confirmed` is false until Sly has checked the link. */

@@ -70,11 +70,21 @@ export default function HomePage() {
 
       {/* As seen in */}
       <section className="border-y border-neutral-800 bg-neutral-950 py-8 text-white">
-        <div className="container-site flex flex-col gap-5 lg:flex-row lg:items-center lg:gap-10">
+        <div className="container-site flex flex-col items-center gap-7 lg:flex-row lg:justify-center lg:gap-12">
           <p className="eyebrow shrink-0 text-brand">As Seen In</p>
-          <ul className="flex flex-wrap gap-x-10 gap-y-3 text-base font-semibold text-neutral-100 md:text-lg">
-            {asSeenIn.map((name) => (
-              <li key={name}>{name}</li>
+          <ul className="grid w-full max-w-sm grid-cols-2 place-items-center gap-x-6 gap-y-8 sm:flex sm:max-w-none sm:justify-center sm:gap-10 lg:w-auto lg:gap-12">
+            {asSeenIn.map((logo) => (
+              <li key={logo.name} className="flex items-center justify-center">
+                <Image
+                  src={logo.src}
+                  alt={logo.name}
+                  width={logo.width}
+                  height={logo.height}
+                  unoptimized
+                  style={{ "--logo-h": `${logo.display}px` } as React.CSSProperties}
+                  className="h-[calc(var(--logo-h)*0.8)] w-auto max-w-full lg:h-[var(--logo-h)]"
+                />
+              </li>
             ))}
           </ul>
         </div>
