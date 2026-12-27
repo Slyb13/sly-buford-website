@@ -1,0 +1,13 @@
+# local env files (secrets - never commit)
+.env
+.env*.local
+.env.local
+
+# dependencies and build output
+node_modules/
+.next/
+out/
+.vercel
+.DS_Store
+next-env.d.ts
+*.tsbuildinfo

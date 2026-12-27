@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  --color-brand: #398f39;
+  /* Darker shade for small green text on white, so it stays readable. */
+  --color-brand-dark: #2d722d;
+  --color-brand-light: #eaf4ea;
+  /* Width at which the full menu fits beside the signature logo. */
+  --breakpoint-nav: 70rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-white text-neutral-900;
+  }
+
+  ::selection {
+    @apply bg-brand text-white;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-[1200px] px-6 lg:px-8;
+  }
+
+  /* Italic is reserved for accent words inside headings. */
+  .accent {
+    @apply italic text-brand sm:whitespace-nowrap;
+  }
+
+  .eyebrow {
+    @apply text-sm font-semibold uppercase tracking-[0.18em];
+  }
+
+  .prose-site p {
+    @apply mb-5 text-base leading-relaxed text-neutral-700 md:text-lg md:leading-relaxed;
+  }
+
+  .prose-site p:last-child {
+    @apply mb-0;
+  }
+}
