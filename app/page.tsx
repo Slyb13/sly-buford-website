@@ -14,13 +14,24 @@ const credentials = [
   "Operating companies in metals, building services, utility and infrastructure, and plumbing and refrigeration",
 ];
 
+/* Desktop hero buttons shrink with the window height; see --u below. */
+const heroButton =
+  "lg:px-[calc(var(--u)*28)] lg:py-[calc(var(--u)*14)] lg:text-[length:max(0.75rem,calc(var(--u)*14))]";
+
 export default function HomePage() {
   return (
     <>
+      {/* On desktop the hero and the "As Seen In" strip are one block that
+          is exactly as tall as the window: the strip takes its own height
+          and the hero fills the rest. --u is one "hero pixel": 1px when the
+          window is 800px tall or more, smaller on shorter windows, so the
+          headline, paragraph, buttons and spacing shrink to fit. Below
+          624px tall the block stops shrinking and the page scrolls. */}
+      <div className="lg:flex lg:h-svh lg:min-h-[39rem] lg:flex-col lg:[--u:clamp(0.78px,calc(100svh/800),1px)]">
       {/* Hero: the photo keeps Sly clear of the text. On wide screens it
           fills the right side and fades into black behind the words; on
           phones it sits on top with the words underneath. */}
-      <section className="relative overflow-hidden bg-black text-white lg:flex lg:min-h-[max(92svh,44rem)] lg:items-center">
+      <section className="relative overflow-hidden bg-black text-white lg:flex lg:min-h-0 lg:flex-1 lg:items-center">
         <div className="relative h-[46svh] min-h-[20rem] md:h-[60svh] lg:absolute lg:inset-y-0 lg:left-[34%] lg:right-0 lg:h-auto">
           <Image
             src="/images/hero.jpg"
@@ -28,7 +39,7 @@ export default function HomePage() {
             fill
             priority
             sizes="(min-width: 1024px) 66vw, 100vw"
-            className="object-cover object-[44%_22%] lg:object-[38%_25%]"
+            className="object-cover object-[44%_22%] lg:object-[38%_0%]"
           />
           {/* Keeps the menu readable over the photo. */}
           <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/75 to-transparent" />
@@ -44,23 +55,25 @@ export default function HomePage() {
           />
         </div>
 
-        <div className="container-site relative pb-16 pt-2 lg:py-36">
+        <div className="container-site relative pb-16 pt-2 lg:py-[5.25rem]">
           <div className="max-w-xl">
             <p className="eyebrow flex items-center gap-3 text-brand">
               <span className="h-px w-8 bg-brand" aria-hidden="true" />
               Investor · Author · Founder
             </p>
-            <h1 className="mt-6 text-5xl font-black leading-[1.02] tracking-tight sm:text-6xl lg:text-6xl xl:text-7xl">
+            <h1 className="mt-6 text-5xl font-black leading-[1.02] tracking-tight sm:text-6xl lg:mt-[calc(var(--u)*24)] lg:text-[length:calc(var(--u)*60)] xl:text-[length:calc(var(--u)*72)]">
               I Buy <span className="accent block whitespace-normal lg:whitespace-nowrap">Small Businesses</span>
             </h1>
-            <p className="mt-7 max-w-md text-lg leading-relaxed text-neutral-100 md:text-xl">
+            <p className="mt-7 max-w-md text-lg leading-relaxed text-neutral-100 md:text-xl lg:mt-[calc(var(--u)*28)] lg:max-w-[calc(var(--u)*448)] lg:text-[length:calc(var(--u)*20)]">
               I&apos;m Sly Buford, Founder, Chairman &amp; CEO of Tenth Street Group.
               Through Tenth Street Equity, we buy and build essential American small
               businesses for the long term.
             </p>
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-              <Button href="/invest">Partner With Me</Button>
-              <Button href="/books" variant="outlineLight">
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row lg:mt-[calc(var(--u)*40)]">
+              <Button href="/invest" className={heroButton}>
+                Partner With Me
+              </Button>
+              <Button href="/books" variant="outlineLight" className={heroButton}>
                 Read the Book
               </Button>
             </div>
@@ -69,7 +82,7 @@ export default function HomePage() {
       </section>
 
       {/* As seen in */}
-      <section className="border-y border-neutral-800 bg-neutral-950 py-8 text-white">
+      <section className="shrink-0 border-y border-neutral-800 bg-neutral-950 py-8 text-white">
         <div className="container-site flex flex-col items-center gap-7 lg:flex-row lg:justify-center lg:gap-12">
           <p className="eyebrow shrink-0 text-brand">As Seen In</p>
           <ul className="grid w-full max-w-sm grid-cols-2 place-items-center gap-x-6 gap-y-8 sm:flex sm:max-w-none sm:justify-center sm:gap-10 lg:w-auto lg:gap-12">
@@ -89,6 +102,7 @@ export default function HomePage() {
           </ul>
         </div>
       </section>
+      </div>
 
       {/* About */}
       <Section>
