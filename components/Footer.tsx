@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import SocialIcon from "@/components/SocialIcon";
 import { navItems, socialLinks } from "@/lib/site";
 
 export default function Footer() {
@@ -37,17 +38,20 @@ export default function Footer() {
 
           <div>
             <h2 className="eyebrow text-brand">Connect with Sly</h2>
-            <ul className="mt-5 space-y-3 text-base">
+            {/* Each link is a 44px square so it is easy to tap; the negative
+                margin lines the first icon up with the heading. */}
+            <ul className="-ml-2.5 mt-3 flex flex-wrap gap-1">
               {socialLinks.map((social) => (
                 <li key={social.href}>
                   <a
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-neutral-200 transition-colors hover:text-brand"
+                    aria-label={`Sly Buford on ${social.label} (opens in a new tab)`}
+                    title={social.label}
+                    className="flex size-11 items-center justify-center text-white transition-colors hover:text-brand focus-visible:text-brand"
                   >
-                    {social.label}
-                    <span className="sr-only"> (opens in a new tab)</span>
+                    <SocialIcon name={social.icon} />
                   </a>
                 </li>
               ))}

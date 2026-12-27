@@ -12,11 +12,14 @@ export const navItems = [
   { label: "Contact", href: "/contact" },
 ];
 
+/** Footer order. `icon` names a mark in components/SocialIcon.tsx. */
 export const socialLinks = [
-  { label: "YouTube", href: "https://www.youtube.com/@slybuford" },
-  { label: "Instagram", href: "https://www.instagram.com/slybuford/" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/sly-buford/" },
-];
+  { label: "Facebook", icon: "facebook", href: "https://www.facebook.com/slybufordfan" },
+  { label: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/in/sly-buford/" },
+  { label: "Instagram", icon: "instagram", href: "https://www.instagram.com/slybuford/" },
+  { label: "X", icon: "x", href: "https://x.com/sly_buford" },
+  { label: "YouTube", icon: "youtube", href: "https://www.youtube.com/@slybuford" },
+] as const;
 
 export const links = {
   amazon:
