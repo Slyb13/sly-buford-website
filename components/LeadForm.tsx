@@ -1,7 +1,9 @@
 "use client";
 
 import { useId, useRef, useState, type FormEvent } from "react";
+import EmailInstead from "./EmailInstead";
 import HoneypotField from "./HoneypotField";
+import { FORMS_ENABLED } from "@/lib/flags";
 import { HONEYPOT_FIELD, submitForm, type FormId } from "@/lib/forms";
 
 export type LeadField = {
@@ -31,7 +33,7 @@ const CONSENT_LABEL = "Send me updates from Sly Buford and Tenth Street Group by
  * Inquiry form: first name, last name, email, then the given fields and an
  * unchecked "Send me updates" box. Posts to /api/subscribe.
  */
-export default function LeadForm({
+function LiveLeadForm({
   form,
   fields,
   button,
@@ -224,4 +226,9 @@ export default function LeadForm({
       <HoneypotField />
     </form>
   );
+}
+
+/** Shows the form, or an email link while the forms are switched off. */
+export default function LeadForm(props: LeadFormProps) {
+  return FORMS_ENABLED ? <LiveLeadForm {...props} /> : <EmailInstead form={props.form} tone={props.tone} />;
 }

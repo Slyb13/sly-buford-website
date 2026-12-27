@@ -6,7 +6,7 @@ import LeadForm, { type LeadField } from "@/components/LeadForm";
 import PageHero from "@/components/PageHero";
 import { Eyebrow, Section } from "@/components/Section";
 import Tabs from "@/components/Tabs";
-import { pressArticles } from "@/lib/site";
+import { visiblePress as pressArticles } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Media",

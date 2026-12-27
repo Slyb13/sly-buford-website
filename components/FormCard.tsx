@@ -13,7 +13,7 @@ export default function FormCard({
   id?: string;
 }) {
   return (
-    <div id={id} className="rounded-sm border border-neutral-200 bg-white p-6 text-neutral-900 shadow-sm sm:p-10">
+    <div id={id} className="self-start rounded-sm border border-neutral-200 bg-white p-6 text-neutral-900 shadow-sm sm:p-10">
       <h2 className="text-2xl font-bold tracking-tight text-black md:text-3xl">{title}</h2>
       <p className="mt-3 text-lg leading-relaxed text-neutral-700">{text}</p>
       <div className="mt-8">{children}</div>

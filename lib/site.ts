@@ -72,6 +72,9 @@ export const pressArticles = [
   },
 ];
 
+/** Only articles whose link has been opened and checked are shown. */
+export const visiblePress = pressArticles.filter((article) => article.confirmed);
+
 export const operatingCompanies = [
   {
     name: "Tenth Street Metals",
@@ -102,3 +105,9 @@ export const targets = [
 ];
 
 export const TARGETS_NOTE = "These are long-term targets, not current results.";
+
+/**
+ * Public address shown in place of the forms while FORMS_ENABLED is false
+ * (see lib/flags.ts).
+ */
+export const CONTACT_EMAIL = "info@tenthstreetgroup.com";

@@ -1,7 +1,10 @@
 "use client";
 
 import { useId, useRef, useState, type FormEvent } from "react";
+import EmailInstead from "./EmailInstead";
 import HoneypotField from "./HoneypotField";
+import MailchimpDirectForm from "./MailchimpDirectForm";
+import { FORMS_ENABLED } from "@/lib/flags";
 import { HONEYPOT_FIELD, submitForm, type FormId } from "@/lib/forms";
 
 type SubscribeFormProps = {
@@ -15,7 +18,7 @@ type SubscribeFormProps = {
 };
 
 /** Email-only signup (newsletter, book waitlist). Posts to /api/subscribe. */
-export default function SubscribeForm({
+function LiveSubscribeForm({
   form,
   button,
   consent,
@@ -125,4 +128,16 @@ export default function SubscribeForm({
       </p>
     </div>
   );
+}
+
+/**
+ * Shows the on-site form. While the forms are switched off, the newsletter
+ * posts straight to Mailchimp and the book waitlist becomes an email link.
+ */
+export default function SubscribeForm(props: SubscribeFormProps) {
+  if (FORMS_ENABLED) return <LiveSubscribeForm {...props} />;
+  if (props.form === "newsletter") {
+    return <MailchimpDirectForm button={props.button} consent={props.consent} tone={props.tone} center={props.center} />;
+  }
+  return <EmailInstead form={props.form} tone={props.tone ?? "dark"} />;
 }

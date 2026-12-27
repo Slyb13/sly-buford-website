@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import FormCard from "@/components/FormCard";
+import { FORMS_ENABLED } from "@/lib/flags";
 import LeadForm, { type LeadField } from "@/components/LeadForm";
 import PageHero from "@/components/PageHero";
 import { Heading, Section } from "@/components/Section";
@@ -116,7 +117,11 @@ export default function ContactPage() {
             <FormCard
               id="contact-form"
               title="Send a Message"
-              text="Fill out the form and I or someone from my team will get back to you."
+              text={
+                FORMS_ENABLED
+                  ? "Fill out the form and I or someone from my team will get back to you."
+                  : "Send an email and I or someone from my team will get back to you."
+              }
             >
               <LeadForm
                 form="contact"

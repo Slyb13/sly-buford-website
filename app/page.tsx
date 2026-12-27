@@ -1,11 +1,10 @@
 import Image from "next/image";
-import Link from "next/link";
 import Button from "@/components/Button";
 import { Eyebrow, Heading, Section } from "@/components/Section";
 import SubscribeForm from "@/components/SubscribeForm";
 import Targets from "@/components/Targets";
-import { DraftLabel } from "@/components/Draft";
-import { asSeenIn, links, pressArticles } from "@/lib/site";
+import { SHOW_TARGETS } from "@/lib/flags";
+import { asSeenIn, links, visiblePress as pressArticles } from "@/lib/site";
 
 const credentials = [
   "Founder, Chairman & CEO, Tenth Street Group - Boca Raton, FL",
@@ -166,9 +165,11 @@ export default function HomePage() {
         >
           Invest in <em className="accent">essential</em> small businesses
         </Heading>
-        <div className="mt-14">
-          <Targets />
-        </div>
+        {SHOW_TARGETS && (
+          <div className="mt-14">
+            <Targets />
+          </div>
+        )}
         <div className="mt-12 flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-10">
           <Button href="/invest" className="shrink-0">
             Join the Investor List
@@ -177,12 +178,6 @@ export default function HomePage() {
             Want to hear about our next opportunity? Let&apos;s talk.
           </p>
         </div>
-        <p className="mt-10 text-sm leading-relaxed text-neutral-300">
-          <DraftLabel /> <span className="ml-2">This is not an offer to sell securities.</span>{" "}
-          <Link href="/invest#disclaimer" className="underline underline-offset-4 hover:text-brand">
-            See the full disclaimer on the Invest page.
-          </Link>
-        </p>
       </Section>
 
       {/* Books */}

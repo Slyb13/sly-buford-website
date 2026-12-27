@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { navItems, socialLinks } from "@/lib/site";
-import { DraftLabel, FOOTER_DISCLAIMER } from "./Draft";
 
 export default function Footer() {
   return (
@@ -56,21 +55,12 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 border-t border-neutral-800 pt-8">
-          <DraftLabel />
-          <p className="mt-3 max-w-4xl text-sm leading-relaxed text-neutral-300">
-            {FOOTER_DISCLAIMER}{" "}
-            <Link href="/invest#disclaimer" className="underline underline-offset-4 hover:text-brand">
-              See the full disclaimer on the Invest page.
-            </Link>
+        <div className="mt-14 border-t border-neutral-800 pt-8 text-sm leading-relaxed text-neutral-300">
+          <p className="max-w-4xl">
+            This website is for information only and is not an offer to sell or a
+            solicitation of an offer to buy any security.
           </p>
-        </div>
-
-        <div className="mt-8 flex flex-col gap-3 text-sm text-neutral-300 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2027 Tenth Street Group. All rights reserved. Boca Raton, FL.</p>
-          <Link href="/privacy" className="underline underline-offset-4 hover:text-brand">
-            Privacy Policy
-          </Link>
+          <p className="mt-4">© 2027 Tenth Street Group. All rights reserved. Boca Raton, FL.</p>
         </div>
       </div>
     </footer>
